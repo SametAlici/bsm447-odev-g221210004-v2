@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MAX_STAT = 150;
@@ -48,6 +48,18 @@ export default function DetailScreen({ route }) {
     setKayitli(!kayitli);
   }
 
+  // Kaydedilenlerden çıkarmadan önce onay sorulur; "Vazgeç"te kayıt kalır
+  function butonaBasildi() {
+    if (!kayitli) {
+      kaydetVeyaCikar();
+      return;
+    }
+    Alert.alert('Emin misiniz?', `${pokemon.name} kaydedilenlerden çıkarılacak.`, [
+      { text: 'Vazgeç', style: 'cancel' },
+      { text: 'Çıkar', style: 'destructive', onPress: kaydetVeyaCikar },
+    ]);
+  }
+
   if (yukleniyor) {
     return (
       <View style={styles.merkez}>
@@ -76,7 +88,7 @@ export default function DetailScreen({ route }) {
 
       <Pressable
         style={[styles.buton, kayitli && styles.butonCikar]}
-        onPress={kaydetVeyaCikar}
+        onPress={butonaBasildi}
       >
         <Text style={styles.butonYazi}>
           {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
