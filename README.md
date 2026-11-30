@@ -54,7 +54,7 @@ Kaydedilen Pokémon'lar AsyncStorage'da `kaydedilenler` anahtarı altında, `JSO
 ## Bağlantılar
 
 - **APK:** https://expo.dev/accounts/sametalici/projects/su-pokedex/builds/b179ae9a-a37d-45c8-b74d-b47c6a8c7b83
-- **Ekran kaydı (≤ 1 dk):** EKRAN_KAYDI_BAGLANTISI
+- **Ekran kaydı (≤ 1 dk, üç ekran ve uygulama kapatılıp açılınca kayıtların durması):** https://github.com/SametAlici/bsm447-odev-g221210004-v2/blob/main/docs/ekran-kaydi.mp4
 
 ## Çalıştırma
 
