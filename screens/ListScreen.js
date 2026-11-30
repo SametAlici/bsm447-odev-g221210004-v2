@@ -10,6 +10,7 @@ export default function ListScreen({ navigation }) {
   const [hata, setHata] = useState(null);
   const [arama, setArama] = useState('');
   const [gosterilenSayi, setGosterilenSayi] = useState(SAYFA_BOYUTU);
+  const [artan, setArtan] = useState(true);
 
   useEffect(() => {
     fetch(API_URL)
@@ -30,7 +31,11 @@ export default function ListScreen({ navigation }) {
   const filtrelenmis = pokemonlar.filter((p) =>
     p.name.toLowerCase().includes(arama.trim().toLowerCase())
   );
-  const gorunen = filtrelenmis.slice(0, gosterilenSayi);
+  // sort() diziyi yerinde değiştirir; kopyası sıralanır ki asıl veri bozulmasın
+  const sirali = [...filtrelenmis].sort((a, b) =>
+    artan ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
+  );
+  const gorunen = sirali.slice(0, gosterilenSayi);
   const dahaVar = gosterilenSayi < filtrelenmis.length;
 
   function aramaDegisti(metin) {
@@ -64,6 +69,9 @@ export default function ListScreen({ navigation }) {
         autoCapitalize="none"
         autoCorrect={false}
       />
+      <Pressable style={styles.siralaButon} onPress={() => setArtan(!artan)}>
+        <Text style={styles.dahaYazi}>{artan ? 'Sıra: A→Z' : 'Sıra: Z→A'}</Text>
+      </Pressable>
       <FlatList
         data={gorunen}
         keyExtractor={(item) => item.name}
@@ -123,6 +131,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 24,
     color: '#888',
+  },
+  siralaButon: {
+    marginHorizontal: 12,
+    marginBottom: 8,
+    padding: 10,
+    backgroundColor: '#3b82f6',
+    borderRadius: 8,
+    alignItems: 'center',
   },
   dahaButon: {
     margin: 16,
