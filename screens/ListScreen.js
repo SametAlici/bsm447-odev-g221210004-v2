@@ -11,6 +11,7 @@ export default function ListScreen({ navigation }) {
   const [arama, setArama] = useState('');
   const [gosterilenSayi, setGosterilenSayi] = useState(SAYFA_BOYUTU);
   const [artan, setArtan] = useState(true);
+  const [yenileniyor, setYenileniyor] = useState(false);
 
   // Veriyi çeken fonksiyon; ilk açılışta ve "Tekrar dene" düğmesinde çağrılır
   function veriyiCek() {
@@ -32,6 +33,12 @@ export default function ListScreen({ navigation }) {
   function tekrarDene() {
     setYukleniyor(true);
     veriyiCek().finally(() => setYukleniyor(false));
+  }
+
+  // Liste aşağı çekilince veri yeniden çekilir; bu sırada FlatList'in göstergesi döner
+  function yenile() {
+    setYenileniyor(true);
+    veriyiCek().finally(() => setYenileniyor(false));
   }
 
   useEffect(() => {
@@ -91,6 +98,8 @@ export default function ListScreen({ navigation }) {
       <FlatList
         data={gorunen}
         keyExtractor={(item) => item.name}
+        refreshing={yenileniyor}
+        onRefresh={yenile}
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
