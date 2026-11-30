@@ -72,6 +72,8 @@ export default function ListScreen({ navigation }) {
       <Pressable style={styles.siralaButon} onPress={() => setArtan(!artan)}>
         <Text style={styles.dahaYazi}>{artan ? 'Sıra: A→Z' : 'Sıra: Z→A'}</Text>
       </Pressable>
+      {/* Sonuç yoksa "Sonuç bulunamadı" yazısını FlatList'in ListEmptyComponent'i gösterir */}
+      <Text style={styles.sayac}>{filtrelenmis.length} kayıt</Text>
       <FlatList
         data={gorunen}
         keyExtractor={(item) => item.name}
@@ -139,6 +141,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#3b82f6',
     borderRadius: 8,
     alignItems: 'center',
+  },
+  sayac: {
+    marginHorizontal: 12,
+    marginBottom: 4,
+    color: '#666',
   },
   dahaButon: {
     margin: 16,
