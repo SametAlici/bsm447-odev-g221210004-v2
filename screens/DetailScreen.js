@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { UygulamaContext } from '../UygulamaContext';
 
 const MAX_STAT = 150;
 const STORAGE_KEY = 'kaydedilenler';
@@ -12,6 +13,7 @@ export default function DetailScreen({ route }) {
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
   const [kayitli, setKayitli] = useState(false);
+  const { setKayitSayisi } = useContext(UygulamaContext);
 
   useEffect(() => {
     fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon.name}`)
@@ -46,6 +48,7 @@ export default function DetailScreen({ route }) {
 
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(yeniListe));
     setKayitli(!kayitli);
+    setKayitSayisi(yeniListe.length); // sekme rozeti güncellenir
   }
 
   // Kaydın adını ve bağlantısını telefonun paylaşım menüsüyle paylaşır
