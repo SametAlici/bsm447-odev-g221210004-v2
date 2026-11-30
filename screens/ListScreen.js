@@ -12,6 +12,7 @@ export default function ListScreen({ navigation }) {
   const [gosterilenSayi, setGosterilenSayi] = useState(SAYFA_BOYUTU);
   const [artan, setArtan] = useState(true);
   const [yenileniyor, setYenileniyor] = useState(false);
+  const [sonAramalar, setSonAramalar] = useState([]);
 
   // Veriyi çeken fonksiyon; ilk açılışta ve "Tekrar dene" düğmesinde çağrılır
   function veriyiCek() {
@@ -60,6 +61,14 @@ export default function ListScreen({ navigation }) {
     setGosterilenSayi(SAYFA_BOYUTU);
   }
 
+  // Klavyede "ara/enter" basılınca arama son aramalara eklenir (en yeni başta, en fazla 5)
+  function aramayiKaydet() {
+    const metin = arama.trim();
+    if (!metin) return;
+    const yeni = [metin, ...sonAramalar.filter((a) => a !== metin)].slice(0, 5);
+    setSonAramalar(yeni);
+  }
+
   if (yukleniyor) {
     return (
       <View style={styles.merkez}>
@@ -89,7 +98,18 @@ export default function ListScreen({ navigation }) {
         onChangeText={aramaDegisti}
         autoCapitalize="none"
         autoCorrect={false}
+        returnKeyType="search"
+        onSubmitEditing={aramayiKaydet}
       />
+      {sonAramalar.length > 0 && (
+        <View style={styles.cipSatiri}>
+          {sonAramalar.map((a) => (
+            <Pressable key={a} style={styles.cip} onPress={() => aramaDegisti(a)}>
+              <Text>{a}</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
       <Pressable style={styles.siralaButon} onPress={() => setArtan(!artan)}>
         <Text style={styles.dahaYazi}>{artan ? 'Sıra: A→Z' : 'Sıra: Z→A'}</Text>
       </Pressable>
@@ -164,6 +184,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#3b82f6',
     borderRadius: 8,
     alignItems: 'center',
+  },
+  cipSatiri: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginHorizontal: 12,
+    marginBottom: 8,
+  },
+  cip: {
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 16,
+    backgroundColor: '#dbeafe',
   },
   sayac: {
     marginHorizontal: 12,
