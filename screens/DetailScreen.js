@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MAX_STAT = 150;
@@ -48,6 +48,13 @@ export default function DetailScreen({ route }) {
     setKayitli(!kayitli);
   }
 
+  // Kaydın adını ve bağlantısını telefonun paylaşım menüsüyle paylaşır
+  function paylas() {
+    Share.share({
+      message: `${pokemon.name} - https://www.pokemon.com/us/pokedex/${pokemon.name}`,
+    });
+  }
+
   // Kaydedilenlerden çıkarmadan önce onay sorulur; "Vazgeç"te kayıt kalır
   function butonaBasildi() {
     if (!kayitli) {
@@ -93,6 +100,10 @@ export default function DetailScreen({ route }) {
         <Text style={styles.butonYazi}>
           {kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
         </Text>
+      </Pressable>
+
+      <Pressable style={[styles.buton, styles.butonPaylas]} onPress={paylas}>
+        <Text style={styles.butonYazi}>Paylaş</Text>
       </Pressable>
 
       <View style={styles.bilgiSatiri}>
@@ -148,6 +159,9 @@ const styles = StyleSheet.create({
   },
   butonCikar: {
     backgroundColor: '#ef4444',
+  },
+  butonPaylas: {
+    backgroundColor: '#10b981',
   },
   butonYazi: {
     color: '#fff',
