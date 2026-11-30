@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useTheme } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const STORAGE_KEY = 'kaydedilenler';
 
 export default function SavedScreen({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
+  const { colors } = useTheme();
 
   useFocusEffect(
     useCallback(() => {
@@ -22,10 +23,10 @@ export default function SavedScreen({ navigation }) {
       keyExtractor={(item) => item.name}
       renderItem={({ item }) => (
         <Pressable
-          style={styles.satir}
+          style={[styles.satir, { borderBottomColor: colors.border }]}
           onPress={() => navigation.navigate('Detay', { pokemon: item })}
         >
-          <Text style={styles.isim}>{item.name}</Text>
+          <Text style={[styles.isim, { color: colors.text }]}>{item.name}</Text>
         </Pressable>
       )}
       ListEmptyComponent={<Text style={styles.bos}>Henüz kaydedilen Pokémon yok.</Text>}

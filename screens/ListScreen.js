@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useTheme } from '@react-navigation/native';
 
 const API_URL = 'https://pokeapi.co/api/v2/type/water';
 const SAYFA_BOYUTU = 10;
 
 export default function ListScreen({ navigation }) {
+  const { colors } = useTheme(); // aktif temanın (açık/karanlık) renkleri
   const [pokemonlar, setPokemonlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
@@ -81,7 +83,7 @@ export default function ListScreen({ navigation }) {
   if (hata) {
     return (
       <View style={styles.merkez}>
-        <Text>{hata}</Text>
+        <Text style={{ color: colors.text }}>{hata}</Text>
         <Pressable style={styles.dahaButon} onPress={tekrarDene}>
           <Text style={styles.dahaYazi}>Tekrar dene</Text>
         </Pressable>
@@ -92,8 +94,9 @@ export default function ListScreen({ navigation }) {
   return (
     <View style={styles.kapsayici}>
       <TextInput
-        style={styles.arama}
+        style={[styles.arama, { color: colors.text, borderColor: colors.border }]}
         placeholder="Pokémon ara..."
+        placeholderTextColor="#888"
         value={arama}
         onChangeText={aramaDegisti}
         autoCapitalize="none"
@@ -122,10 +125,10 @@ export default function ListScreen({ navigation }) {
         onRefresh={yenile}
         renderItem={({ item }) => (
           <Pressable
-            style={styles.satir}
+            style={[styles.satir, { borderBottomColor: colors.border }]}
             onPress={() => navigation.navigate('Detay', { pokemon: item })}
           >
-            <Text style={styles.isim}>{item.name}</Text>
+            <Text style={[styles.isim, { color: colors.text }]}>{item.name}</Text>
           </Pressable>
         )}
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı.</Text>}

@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UygulamaContext } from '../UygulamaContext';
+import { useTheme } from '@react-navigation/native';
 
 const MAX_STAT = 150;
 const STORAGE_KEY = 'kaydedilenler';
@@ -14,6 +15,8 @@ export default function DetailScreen({ route }) {
   const [hata, setHata] = useState(null);
   const [kayitli, setKayitli] = useState(false);
   const { setKayitSayisi } = useContext(UygulamaContext);
+  const { colors } = useTheme();
+  const yazi = { color: colors.text }; // temaya göre yazı rengi
 
   useEffect(() => {
     fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon.name}`)
@@ -81,7 +84,7 @@ export default function DetailScreen({ route }) {
   if (hata) {
     return (
       <View style={styles.merkez}>
-        <Text>{hata}</Text>
+        <Text style={yazi}>{hata}</Text>
       </View>
     );
   }
@@ -91,10 +94,10 @@ export default function DetailScreen({ route }) {
       {detay.sprites.front_default ? (
         <Image source={{ uri: detay.sprites.front_default }} style={styles.resim} />
       ) : (
-        <Text>Resim yok</Text>
+        <Text style={yazi}>Resim yok</Text>
       )}
 
-      <Text style={styles.isim}>{pokemon.name}</Text>
+      <Text style={[styles.isim, yazi]}>{pokemon.name}</Text>
 
       <Pressable
         style={[styles.buton, kayitli && styles.butonCikar]}
@@ -110,22 +113,22 @@ export default function DetailScreen({ route }) {
       </Pressable>
 
       <View style={styles.bilgiSatiri}>
-        <Text style={styles.bilgi}>Boy: {detay.height / 10} m</Text>
-        <Text style={styles.bilgi}>Kilo: {detay.weight / 10} kg</Text>
+        <Text style={[styles.bilgi, yazi]}>Boy: {detay.height / 10} m</Text>
+        <Text style={[styles.bilgi, yazi]}>Kilo: {detay.weight / 10} kg</Text>
       </View>
 
-      <Text style={styles.baslik}>İstatistikler</Text>
+      <Text style={[styles.baslik, yazi]}>İstatistikler</Text>
 
       {detay.stats.map((s) => {
         const oran = Math.min(s.base_stat, MAX_STAT) / MAX_STAT;
 
         return (
           <View key={s.stat.name} style={styles.statSatiri}>
-            <Text style={styles.statAdi}>{s.stat.name}</Text>
+            <Text style={[styles.statAdi, yazi]}>{s.stat.name}</Text>
             <View style={styles.cubukZemin}>
               <View style={[styles.cubuk, { width: `${oran * 100}%` }]} />
             </View>
-            <Text style={styles.statDeger}>{s.base_stat}</Text>
+            <Text style={[styles.statDeger, yazi]}>{s.base_stat}</Text>
           </View>
         );
       })}
