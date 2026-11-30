@@ -12,8 +12,10 @@ export default function ListScreen({ navigation }) {
   const [gosterilenSayi, setGosterilenSayi] = useState(SAYFA_BOYUTU);
   const [artan, setArtan] = useState(true);
 
-  useEffect(() => {
-    fetch(API_URL)
+  // Veriyi çeken fonksiyon; ilk açılışta ve "Tekrar dene" düğmesinde çağrılır
+  function veriyiCek() {
+    setHata(null);
+    return fetch(API_URL)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Sunucu hatası');
@@ -24,8 +26,16 @@ export default function ListScreen({ navigation }) {
         const liste = data.pokemon.map((item) => item.pokemon);
         setPokemonlar(liste);
       })
-      .catch(() => setHata('Veri alınamadı. İnternet bağlantını kontrol et.'))
-      .finally(() => setYukleniyor(false));
+      .catch(() => setHata('Bağlantı yok. Veri alınamadı.'));
+  }
+
+  function tekrarDene() {
+    setYukleniyor(true);
+    veriyiCek().finally(() => setYukleniyor(false));
+  }
+
+  useEffect(() => {
+    tekrarDene();
   }, []);
 
   const filtrelenmis = pokemonlar.filter((p) =>
@@ -47,6 +57,7 @@ export default function ListScreen({ navigation }) {
     return (
       <View style={styles.merkez}>
         <ActivityIndicator size="large" />
+        <Text style={styles.sayac}>Yükleniyor…</Text>
       </View>
     );
   }
@@ -55,6 +66,9 @@ export default function ListScreen({ navigation }) {
     return (
       <View style={styles.merkez}>
         <Text>{hata}</Text>
+        <Pressable style={styles.dahaButon} onPress={tekrarDene}>
+          <Text style={styles.dahaYazi}>Tekrar dene</Text>
+        </Pressable>
       </View>
     );
   }
